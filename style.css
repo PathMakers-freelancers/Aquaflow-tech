@@ -9,93 +9,57 @@
 }
 
 :root {
-  /* THEME: ARCTIC FROST (Day) - Home 1 / Standard Pages */
-  /* Vibe: Clean, Bold, Modern */
-  --primary: #e8364e;
-  /* Electric Coral */
-  --secondary: #6c5ce7;
-  /* Royal Violet */
-  --accent: #00b894;
-  /* Emerald Mint */
+  /* THEME: HYDRO PRO (Day) */
+  /* Vibe: Professional, Trustworthy, Clean Water */
+  --primary: #0284c7; /* Wave Blue */
+  --secondary: #0f172a; /* Deep Navy */
+  --accent: #f97316; /* Alert Orange / Copper Pipe */
 
-  --success: #00b894;
-  /* Emerald */
-  --warning: #fdcb6e;
-  /* Warm Gold */
-  --purple: #6c5ce7;
-  /* Violet */
-  --danger: #e8364e;
-  /* Coral */
+  --success: #10b981; /* Verified Green */
+  --warning: #f59e0b; /* Caution Gold */
+  --purple: #6366f1; /* Tech Indigo */
+  --danger: #ef4444; /* Emergency Red */
 
-  --bg-primary: #f8f9fc;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc; /* Crisp Light Blue/Grey */
+  --bg-tertiary: #e2e8f0;
 
-  .waiting-reveal {
-    opacity: 0 !important;
-    pointer-events: none;
-  }
+  --text-primary: #0f172a; /* Slate 900 */
+  --text-secondary: #475569; /* Slate 600 */
+  --text-muted: #94a3b8; /* Slate 400 */
 
-  /* Cool grey-white */
-  --bg-secondary: #eef0f5;
-  /* Soft lavender grey */
-  --bg-tertiary: #dfe3ed;
-  /* Deeper steel */
-
-  --text-primary: #1a1a2e;
-  /* Deep Navy */
-  --text-secondary: #4a4a6a;
-  /* Muted Indigo */
-  --text-muted: #7c7c9a;
-  /* Soft Plum */
-
-  --border-color: #d5d8e3;
-  /* Cool Slate */
+  --border-color: #e2e8f0;
   --navbar-height: 90px;
-  --border-radius-lg: 2rem;
-  /* Rounded/Organic */
-  --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-radius-lg: 1.5rem;
+  --transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --shadow-sm: 0 2px 8px rgba(26, 26, 46, 0.06);
-  --shadow-lg: 0 8px 30px rgba(26, 26, 46, 0.1);
+  --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 40px -10px rgba(2, 132, 199, 0.15);
 }
 
 [data-theme="dark"] {
-  /* THEME: OBSIDIAN NIGHT - Home 1 / Standard Pages */
-  /* Vibe: Rich, Electric, Luxurious */
-  --primary: #ff6b81;
-  /* Neon Coral */
-  --secondary: #a29bfe;
-  /* Lavender */
-  --accent: #55efc4;
-  /* Minted Glow */
+  /* THEME: MIDNIGHT FLOW (Dark) */
+  --primary: #38bdf8; /* Bright Sky Blue */
+  --secondary: #0ea5e9; /* Azure */
+  --accent: #fdba74; /* Soft Copper */
 
-  --success: #55efc4;
-  /* Mint */
-  --warning: #ffeaa7;
-  /* Gold */
-  --purple: #a29bfe;
-  /* Lavender */
-  --danger: #ff6b81;
-  /* Neon Coral */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --purple: #818cf8;
+  --danger: #f87171;
 
-  --bg-primary: #0a0a1a;
-  /* Deep Obsidian */
-  --bg-secondary: #12122a;
-  /* Midnight Indigo */
-  --bg-tertiary: #1e1e3a;
-  /* Dark Violet */
+  --bg-primary: #020617; /* Deepest Water */
+  --bg-secondary: #0f172a; /* Navy Depth */
+  --bg-tertiary: #1e293b;
 
-  --text-primary: #f1f1f8;
-  /* Soft White */
-  --text-secondary: #b8b8d0;
-  /* Lilac Grey */
-  --text-muted: #8585a8;
-  /* Muted Lavender */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
 
-  --border-color: #2a2a4a;
-  /* Deep Border */
+  --border-color: #334155;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
 }
 
 body {
@@ -411,93 +375,54 @@ img {
   gap: 4rem;
 }
 
+/* Global Brand Styling Update */
 .navbar-brand {
-  font-size: 1.5rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: var(--text-primary);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-decoration: none !important;
+    font-weight: 800 !important;
+    font-size: 1.6rem !important;
+    transition: var(--transition);
 }
 
-/* New "Tech Hexagon" Logo */
-/* New "Tech Hexagon" Logo */
-.brand-logo-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  /* Hexagon */
-  color: white;
-  font-weight: 900;
-  font-size: 1.75rem;
-  box-shadow: 0 0 15px rgba(232, 54, 78, 0.4);
-  position: relative;
-  z-index: 1;
+.brand-hexagon {
+    width: 32px !important;
+    height: 36px !important;
+    background: linear-gradient(180deg, #0284c7 0%, #0F172A 100%) !important;
+    padding: 3px !important;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
-/* Logo Inner Detail (The Hole) */
-.brand-logo-box::before {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  background: var(--bg-primary);
-  /* Matches page background */
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  z-index: -1;
-  border-radius: 2px;
-  /* Slight rounding if mask allows, though clip-path ignores it */
+.brand-hexagon::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: var(--bg-primary);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
 
-/* Actual Letter inside */
-.brand-logo-box span {
-  background: none;
-  -webkit-text-fill-color: white;
-  color: white;
-  z-index: 2;
-  font-family: 'Inter', sans-serif;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Gradient text for the word AquaFlow Tech */
-.navbar-brand span:not(.brand-logo-box) {
-  background: linear-gradient(135deg, var(--primary), var(--text-primary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  white-space: nowrap;
-}
-
-[data-theme="dark"] .navbar-brand span:not(.brand-logo-box) {
-  background: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-fill-color: initial !important;
-  color: var(--text-primary) !important;
-  text-shadow: 0 0 10px rgba(162, 155, 254, 0.4);
-}
-
-/* Brand Text - Consistent Styling Across Site */
 .brand-text {
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--primary), var(--text-primary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+    color: #0284c7 !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    -webkit-text-fill-color: initial !important;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
 }
 
-[data-theme="dark"] .brand-text {
-  background: none !important;
-  -webkit-text-fill-color: initial !important;
-  color: var(--text-primary) !important;
-  text-shadow: 0 0 10px rgba(162, 155, 254, 0.4);
+.brand-text-dark {
+    color: #0F172A !important;
+    margin-left: 6px;
+}
+
+[data-theme="dark"] .brand-text-dark {
+    color: #f1f5f9 !important;
 }
 
 .navbar-menu {
@@ -6233,4 +6158,418 @@ img.loaded {
 /* Prevent pixel reveal from affecting charts */
 .chart-card .pixel-mask-grid {
   display: none !important;
+}
+
+/* ==========================================================================
+   HYDRO PRO REDESIGN STYLES
+   ========================================================================== */
+
+body {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.plumb-hero {
+    position: relative;
+    padding: calc(var(--navbar-height) + 4rem) 0 6rem;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+.plumb-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.plumb-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 992px) {
+    .plumb-hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+.plumb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--primary);
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.plumb-hero-title {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.plumb-hero-title span {
+    color: var(--primary);
+}
+
+.plumb-hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+@media (max-width: 992px) {
+    .plumb-hero-subtitle {
+        margin-inline: auto !important;
+    }
+    .plumb-hero-actions {
+        justify-content: center;
+    }
+}
+
+.plumb-hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.plumb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.plumb-btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 20px -10px var(--primary);
+}
+
+.plumb-btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--secondary);
+    box-shadow: 0 15px 25px -10px var(--secondary);
+    color: white;
+}
+
+.plumb-btn-secondary {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.plumb-btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.plumb-hero-image-wrapper {
+    position: relative;
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 4/4;
+}
+
+.plumb-hero-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.plumb-floating-card {
+    position: absolute;
+    bottom: -2rem;
+    inset-inline-start: -2rem;
+    background: var(--bg-primary);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--border-color);
+    z-index: 3;
+    animation: float 6s ease-in-out infinite;
+}
+
+.plumb-floating-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.plumb-stats {
+    background: var(--secondary);
+    color: white;
+    padding: 3rem 0;
+    margin-top: -2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.plumb-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .plumb-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.plumb-stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.plumb-stat-label {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+}
+
+.plumb-section {
+    padding: 6rem 0;
+    background: var(--bg-primary);
+}
+
+.plumb-section-alt {
+    background: var(--bg-secondary);
+}
+
+.plumb-section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+}
+
+.plumb-section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.plumb-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 992px) {
+    .plumb-services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .plumb-services-grid { grid-template-columns: 1fr; }
+}
+
+.plumb-service-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.plumb-service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.plumb-service-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--primary);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+.plumb-service-card:hover .plumb-service-icon {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.plumb-service-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.plumb-service-text {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.plumb-service-link {
+    color: var(--primary);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+[dir="rtl"] .plumb-service-link i {
+    transform: scaleX(-1);
+}
+
+.plumb-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (max-width: 992px) {
+    .plumb-about-grid { grid-template-columns: 1fr; }
+}
+
+.plumb-about-image {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.plumb-about-image img {
+    width: 100%;
+    border-radius: 1.5rem;
+}
+
+.plumb-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.plumb-list li {
+    position: relative;
+    padding-inline-start: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.plumb-list li::before {
+    content: '\f058';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--success);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 2px;
+    font-size: 1.25rem;
+}
+
+.plumb-cta {
+    background: var(--primary);
+    color: white;
+    padding: 5rem 0;
+    text-align: center;
+    border-radius: 2rem;
+    margin: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.plumb-cta::after {
+    content: '\f043';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.05;
+    bottom: -5rem;
+    inset-inline-end: 2rem;
+    transform: rotate(-15deg);
+}
+
+.plumb-cta-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.plumb-cta p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.plumb-cta-btn {
+    background: white;
+    color: var(--primary);
+    padding: 1rem 2.5rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--transition);
+}
+
+.plumb-cta-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
