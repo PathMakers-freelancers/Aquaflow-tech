@@ -115,31 +115,13 @@
         }
 
         /* Dropdown Styles */
-        .dropdown {
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%) translateY(10px);
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 1rem;
-            min-width: 200px;
-            padding: 0.75rem;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            list-style: none;
-            z-index: 1000;
-        }
-
-        .navbar-item:hover .dropdown {
+        .navbar-item:hover .dropdown-menu {
             opacity: 1;
             visibility: visible;
             transform: translateX(-50%) translateY(0);
         }
 
-        .dropdown-link {
+        .dropdown-item {
             display: block;
             padding: 0.8rem 1.5rem;
             color: #475569;
@@ -150,11 +132,11 @@
             transition: var(--transition);
         }
 
-        .dropdown-link:hover {
+        .dropdown-item:hover {
             color: var(--primary);
         }
 
-        .dropdown-link.active {
+        .dropdown-item.active {
             color: var(--primary);
             font-weight: 600;
         }
@@ -196,15 +178,20 @@
             font-size: 0.9rem;
         }
 
-        .icon-btn:hover {
-            background: var(--bg-secondary);
-            border-color: var(--primary);
-            color: var(--primary);
+        .mobile-menu-toggle {
+            display: none;
         }
 
-        @media (max-width: 1024px) {
-            .navbar-menu {
-                display: none;
+        @media (max-width: 768px) {
+
+            
+            .mobile-menu-toggle {
+                display: flex;
+                z-index: 4001;
+            }
+
+            .navbar-item, .navbar-link {
+                height: auto !important;
             }
         }
     </style>
@@ -220,9 +207,9 @@
             <ul class="navbar-menu">
                 <li class="navbar-item has-dropdown">
                     <a href="index.html" class="navbar-link active">Home <i class="fas fa-chevron-down"></i></a>
-                   <ul class="dropdown">
-                        <li><a href="index.html" class="dropdown-link active">Home 1</a></li>
-                        <li><a href="home2.html" class="dropdown-link">Home 2</a></li>
+                   <ul class="dropdown-menu">
+                        <li><a href="index.html" class="dropdown-item active">Home 1</a></li>
+                        <li><a href="home2.html" class="dropdown-item">Home 2</a></li>
                     </ul>
                 </li>
                 <li class="navbar-item">
@@ -236,14 +223,15 @@
                 </li>
                 <li class="navbar-item has-dropdown">
                     <a href="#" class="navbar-link">Dashboard <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown">
-                        <li><a href="user-dashboard.html" class="dropdown-link">User Dashboard</a></li>
-                        <li><a href="admin-dashboard.html" class="dropdown-link">Admin Dashboard</a></li>
+                    <ul class="dropdown-menu">
+                        <li><a href="user-dashboard.html" class="dropdown-item">User Dashboard</a></li>
+                        <li><a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a></li>
                     </ul>
                 </li>
                 <li class="navbar-item">
                     <a href="login.html" class="navbar-link">Login</a>
                 </li>
+                    <!-- Removed redundant mobile controls -->
             </ul>
             <div class="navbar-controls">
                 <div class="nav-divider"></div>
@@ -253,7 +241,7 @@
                 <button class="icon-btn rtl-toggle" title="Toggle RTL">
                     <i class="fas fa-globe"></i>
                 </button>
-                <button class="mobile-menu-toggle icon-btn" style="display: none;">
+                <button class="mobile-menu-toggle icon-btn">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>

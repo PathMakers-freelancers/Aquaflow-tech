@@ -431,16 +431,9 @@ img {
   gap: 2rem;
   list-style: none;
   margin: 0 auto;
-  /* Centers the menu if brand and controls have similar widths or space permits */
 }
 
-@media (max-width: 1024px) {
-  .navbar-menu {
-    gap: 1rem;
-    margin: 0 1rem;
-    /* Reduces gap on tablet */
-  }
-}
+/* Consolidated mobile menu styles below in late media queries */
 
 .navbar-item {
   position: relative;
@@ -569,27 +562,7 @@ body[dir="rtl"] .dropdown-menu {
   }
 }
 
-.mobile-menu-controls {
-  display: flex;
-  padding: 0 1rem;
-  align-items: center;
-  gap: 1rem;
-  margin-left: 1rem;
-  border-left: 1px solid var(--border-color);
-}
-
-@media (max-width: 768px) {
-  .mobile-menu-controls {
-    padding: 1.5rem;
-    margin-top: auto;
-    margin-left: 0;
-    border-left: none;
-    border-top: 1px solid var(--border-color);
-    width: 100%;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-}
+/* Removed redundant mobile menu controls */
 
 .theme-toggle:hover,
 .rtl-toggle:hover {
@@ -599,11 +572,24 @@ body[dir="rtl"] .dropdown-menu {
 
 .mobile-menu-toggle {
   display: none;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.25rem;
   cursor: pointer;
   color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  z-index: 4001; /* Above the menu drawer */
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
 }
 
 .hero {
@@ -721,7 +707,7 @@ body[dir="rtl"] .dropdown-menu {
   display: none;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 769px) {
   .navbar-cta {
     display: inline-flex;
   }
@@ -1911,7 +1897,7 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1943,7 +1929,7 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
   .container {
     padding: 0 1.5rem;
   }
@@ -1991,66 +1977,120 @@ textarea.form-control {
   }
 
   .navbar-menu {
-    position: fixed;
-    top: var(--navbar-height);
+    position: absolute;
+    top: calc(100% + 10px);
     left: 0;
     right: 0;
-    bottom: 0;
-    height: calc(100vh - var(--navbar-height));
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    overflow-y: auto;
     background: var(--bg-primary);
-    border-bottom: none;
     flex-direction: column;
-    justify-content: center;
-    gap: 1.5rem;
-    padding: 2rem;
-    transform: translateX(100%);
+    justify-content: flex-start;
+    gap: 0;
+    padding: 1rem 0;
+    transform: translateY(-20px);
     opacity: 0;
     visibility: hidden;
-    transition: var(--transition);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1000;
+    box-shadow: var(--shadow-lg);
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
   }
 
   .navbar-menu.active {
-    transform: translateX(0);
+    transform: translateY(0);
     opacity: 1;
     visibility: visible;
   }
 
-  /* RTL support for mobile menu */
+  /* RTL support for mobile menu - reset transform */
   body[dir="rtl"] .navbar-menu {
-    transform: translateX(-100%);
+    transform: translateY(-20px);
   }
 
   body[dir="rtl"] .navbar-menu.active {
-    transform: translateX(0);
+    transform: translateY(0);
   }
 
   .navbar-item {
     width: 100%;
+    height: auto !important;
   }
 
   .navbar-link {
-    padding: 1rem 2rem;
+    padding: 0.6rem 1.5rem;
     width: 100%;
+    font-size: 1rem;
+    height: auto !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    justify-content: flex-start !important;
   }
 
   .dropdown-menu {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    box-shadow: none;
-    border: none;
-    border-top: 1px solid var(--border-color);
-    border-radius: 0;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: none;
+    padding: 0;
     margin: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
+    width: 100% !important;
+    background: var(--bg-secondary) !important;
   }
 
   .navbar-item.active .dropdown-menu {
-    max-height: 500px;
+    display: block !important;
+  }
+
+  .dropdown-item {
+    padding: 0.6rem 2.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.02);
+    font-size: 0.9rem;
+  }
+
+  /* Extreme small screen (360px) optimization */
+  @media (max-width: 480px) {
+    .navbar {
+      top: 10px !important;
+      width: calc(100% - 15px) !important;
+      height: 60px !important;
+      padding: 0 0.75rem !important;
+    }
+
+    .navbar-brand {
+      font-size: 1.1rem !important;
+      gap: 5px !important;
+    }
+
+    .brand-hexagon {
+      width: 22px !important;
+      height: 26px !important;
+      border-width: 2px !important;
+    }
+
+    .brand-text-dark {
+      margin-left: 2px !important;
+    }
+
+    .navbar-controls {
+      gap: 0.3rem !important;
+    }
+
+    .icon-btn {
+      width: 30px !important;
+      height: 30px !important;
+      font-size: 0.75rem !important;
+    }
+
+    .nav-divider {
+      height: 14px !important;
+      margin: 0 0.1rem !important;
+    }
   }
 
   .mobile-menu-toggle {
@@ -6203,7 +6243,7 @@ h1, h2, h3, h4, h5, h6 {
     z-index: 2;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
     .plumb-hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
@@ -6243,7 +6283,7 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 500px;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
     .plumb-hero-subtitle {
         margin-inline: auto !important;
     }
@@ -6403,7 +6443,7 @@ h1, h2, h3, h4, h5, h6 {
     gap: 2rem;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
     .plumb-services-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -6481,7 +6521,7 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
     .plumb-about-grid { grid-template-columns: 1fr; }
 }
 
