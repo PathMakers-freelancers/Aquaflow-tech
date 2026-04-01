@@ -225,7 +225,6 @@
 
             .dashboard-sidebar {
                 width: 80px;
-                /* Collapsed */
                 background: var(--bg-primary);
                 border-right: 1px solid var(--border-color);
                 height: 100vh;
@@ -233,7 +232,6 @@
                 top: 0;
                 left: 0;
                 z-index: 2000;
-                /* Flex Layout */
                 display: flex;
                 flex-direction: column;
                 padding: 0;
@@ -241,23 +239,7 @@
                 transform: none !important;
                 visibility: visible !important;
                 box-shadow: var(--shadow-sm);
-                /* No transition */
-            }
-
-            .desktop-sidebar-header {
-                flex-shrink: 0;
-                padding: 1rem 1.5rem;
-                box-sizing: border-box;
-                width: 100%;
-            }
-
-            .sidebar-nav {
-                flex: 1;
-                overflow-y: auto;
-                overflow-x: hidden;
-                width: 100%;
-                padding: 1rem 0;
-                scrollbar-width: thin;
+                transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             .dashboard-sidebar:hover {
@@ -265,28 +247,67 @@
                 box-shadow: var(--shadow-lg);
             }
 
-            /* Hide text/headers when collapsed */
+            /* Center items when collapsed */
+            .desktop-sidebar-header {
+                justify-content: center;
+                padding: 0 !important;
+                height: 80px;
+                display: flex !important;
+                transition: all 0.3s ease;
+            }
+
+            .dashboard-sidebar:hover .desktop-sidebar-header {
+                justify-content: flex-start;
+                padding: 0 1.5rem !important;
+            }
+
+            .sidebar-link {
+                justify-content: center;
+                padding: 0.75rem 0 !important;
+                transition: all 0.3s ease;
+            }
+
+            .dashboard-sidebar:hover .sidebar-link {
+                justify-content: flex-start;
+                padding: 0.75rem 1.25rem !important;
+            }
+
+            /* Hide text elements when collapsed */
             .sidebar-nav span,
             .sidebar-section,
-            .header-text {
+            .header-text,
+            .brand-text {
+                display: none;
                 opacity: 0;
-                /* Instant hide */
                 white-space: nowrap;
-                display: inline-block;
             }
 
-            .dashboard-sidebar:hover .sidebar-nav span,
-            .dashboard-sidebar:hover .sidebar-section,
-            .dashboard-sidebar:hover .header-text {
+            .dashboard-sidebar:hover .sidebar-nav span {
+                display: inline;
                 opacity: 1;
-                /* Instant show */
             }
 
-            /* Show Desktop Header */
-            .desktop-sidebar-header {
-                display: flex !important;
+            .dashboard-sidebar:hover .sidebar-section {
+                display: block;
+                opacity: 1;
             }
 
+            .dashboard-sidebar:hover .brand-text {
+                display: flex;
+                opacity: 1;
+            }
+
+            /* Adjust controls for compact state */
+            .sidebar-controls div {
+                flex-direction: column !important;
+                gap: 1rem !important;
+                align-items: center;
+            }
+
+            .dashboard-sidebar:hover .sidebar-controls div {
+                flex-direction: row !important;
+                gap: 1.5rem !important;
+            }
             .dashboard-main {
                 flex: 1;
                 display: block;
@@ -1889,62 +1910,7 @@
                     }
                 }
             </script>
-            <footer class="footer" style="margin-top: auto;">
-                <div class="container">
-                    <div class="footer-content">
-                        <div>
-                            <h3 class="footer-title">AquaFlow Tech</h3>
-                            <p style="color: var(--text-secondary);">Professional plumbing services you can trust.
-                                Available
-                                <span dir="ltr">24/7</span> for all your plumbing needs.
-                            </p>
-                        </div>
-                        <div>
-                            <h4 class="footer-title">Quick Links</h4>
-                            <ul class="footer-links">
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="about.html">About Us</a></li>
-                                <li><a href="services.html">Services</a></li>
-                                <li><a href="contact.html">Contact</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="footer-title">Services</h4>
-                            <ul class="footer-links">
-                                <li><a href="services.html">Emergency Plumbing</a></li>
-                                <li><a href="services.html">Drain Cleaning</a></li>
-                                <li><a href="services.html">Water Heaters</a></li>
-                                <li><a href="services.html">Pipe Repair</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="footer-title">Contact</h4>
-                            <ul class="footer-links">
-                                <li><i class="fas fa-phone"></i> (555) 123-4567</li>
-                                <li><i class="fas fa-envelope"></i> info@plumberpro.com</li>
-                                <li><i class="fas fa-map-marker-alt"></i> 123 Main St, City</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="footer-bottom">
-                        <p>&copy; 2026 Pathmakers. All rights reserved.</p>
-                        <div class="social-links">
-                            <a href="tel:5551234567" class="social-link" title="Call Us">
-                                <i class="fas fa-phone-alt"></i>
-                            </a>
-                            <a href="https://twitter.com" target="_blank" class="social-link" title="Twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">
-                                <i class="fab fa-facebook"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+
         </main>
     </div>
 

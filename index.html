@@ -77,7 +77,7 @@
         }
 
         .brand-text-dark {
-            color: #0f172a !important;
+            color: var(--text-primary) !important;
             margin-left: 6px;
         }
 
@@ -98,7 +98,7 @@
         }
 
         .navbar-link {
-            color: #1e293b;
+            color: var(--text-primary);
             text-decoration: none;
             font-weight: 600;
             font-size: 0.95rem;
@@ -124,7 +124,7 @@
         .dropdown-item {
             display: block;
             padding: 0.8rem 1.5rem;
-            color: #475569;
+            color: var(--text-secondary);
             text-decoration: none;
             font-size: 1.1rem;
             font-weight: 500;
@@ -668,14 +668,14 @@
                     needs and budget.</p>
             </div>
             <div class="plumb-services-grid">
-                <div class="plumb-service-card" style="text-align: center; align-items: center;">
+                <div class="plumb-service-card" style="text-align: center; align-items: center; display: flex; flex-direction: column; height: 100%;">
                     <div
                         style="font-size: 0.875rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
                         Basic</div>
                     <div style="font-size: 3rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
                         $29<span style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">/mo</span></div>
                     <p style="color: var(--text-muted); margin-bottom: 2rem;">Ideal for single-family homes</p>
-                    <ul class="plumb-list" style="text-align: start; width: 100%;">
+                    <ul class="plumb-list" style="text-align: start; width: 100%; flex-grow: 1;">
                         <li>Annual plumbing inspection</li>
                         <li>Priority scheduling</li>
                         <li>10% off all repairs</li>
@@ -685,7 +685,7 @@
                         Basic</button>
                 </div>
                 <div class="plumb-service-card"
-                    style="text-align: center; align-items: center; border: 2px solid var(--primary); position: relative;">
+                    style="text-align: center; align-items: center; border: 2px solid var(--primary); position: relative; display: flex; flex-direction: column; height: 100%;">
                     <div
                         style="position: absolute; top: -1px; inset-inline-start: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 0.25rem 1.5rem; border-radius: 0 0 0.5rem 0.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
                         Most Popular</div>
@@ -695,7 +695,7 @@
                     <div style="font-size: 3rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
                         $59<span style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">/mo</span></div>
                     <p style="color: var(--text-muted); margin-bottom: 2rem;">Best for larger homes</p>
-                    <ul class="plumb-list" style="text-align: start; width: 100%;">
+                    <ul class="plumb-list" style="text-align: start; width: 100%; flex-grow: 1;">
                         <li>Bi-annual plumbing inspection</li>
                         <li>Same-day emergency service</li>
                         <li>20% off all repairs</li>
@@ -705,14 +705,14 @@
                     <button class="plumb-btn plumb-btn-primary" style="width: 100%; justify-content: center;">Choose
                         Professional</button>
                 </div>
-                <div class="plumb-service-card" style="text-align: center; align-items: center;">
+                <div class="plumb-service-card" style="text-align: center; align-items: center; display: flex; flex-direction: column; height: 100%;">
                     <div
                         style="font-size: 0.875rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
                         Commercial</div>
                     <div style="font-size: 3rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
                         $149<span style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">/mo</span></div>
                     <p style="color: var(--text-muted); margin-bottom: 2rem;">Designed for businesses</p>
-                    <ul class="plumb-list" style="text-align: start; width: 100%;">
+                    <ul class="plumb-list" style="text-align: start; width: 100%; flex-grow: 1;">
                         <li>Quarterly full-system inspections</li>
                         <li>24/7 priority emergency dispatch</li>
                         <li>30% off all repairs & parts</li>
@@ -752,13 +752,13 @@
                     </ul>
                 </div>
                 <div class="plumb-about-image">
-                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=800&q=80"
+                    <img src="assets/images/Water Heater Service.png"
                         alt="Water Heater Installation" style="border-radius: 1.5rem;">
                 </div>
             </div>
             <div class="plumb-about-grid">
                 <div class="plumb-about-image" style="order: 0;">
-                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80"
+                    <img src="assets/images/Residential Project Scenario.png"
                         alt="Bathroom Renovation" style="border-radius: 1.5rem;">
                 </div>
                 <div>

@@ -222,6 +222,27 @@
         .home2-hero-text p {
             color: var(--h2-text-secondary) !important;
         }
+
+        /* Hero Grid Layout */
+        .home2-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .home2-hero-image {
+            border-radius: 0.75rem;
+            overflow: hidden;
+            min-height: 220px;
+        }
+
+        @media (max-width: 768px) {
+            .home2-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
     </style>
 </head>
 
@@ -287,13 +308,13 @@
                         style="font-size: 1.25rem; margin-bottom: 2rem; color: #94a3b8; border-left: 4px solid #0ea5e9; padding-left: 1rem;">
                         Automated diagnostics. Smart flow control. The future of water infrastructure is here.
                     </p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
                         <button class="btn"
-                            style="background: #0ea5e9; color: black; box-shadow: 0 0 20px rgba(14, 165, 233, 0.5); border-radius: 0;">
+                            style="background: #0ea5e9; color: #000; box-shadow: 0 0 20px rgba(14, 165, 233, 0.5); border-radius: 0.5rem; padding: 0.85rem 1.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-terminal"></i> Initialize
                         </button>
                         <button class="btn"
-                            style="background: transparent; border: 1px solid #38bdf8; color: #38bdf8; border-radius: 0;">
+                            style="background: transparent; border: 1px solid #38bdf8; color: #38bdf8; border-radius: 0.5rem; padding: 0.85rem 1.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-code"></i> View Protocol
                         </button>
                     </div>
@@ -446,39 +467,42 @@
             <div class="grid grid-3">
                 <div class="card">
                     <div
-                        style="height: 180px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-wrench" style="font-size: 3rem; color: #a855f7;"></i>
+                        style="height: 200px; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; position: relative;">
+                        <img src="assets/images/Repair Services Scene.jpg" alt="Emergency Repairs"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(168,85,247,0.4), transparent);"></div>
                     </div>
                     <h3 class="card-title" style="color: var(--h2-text-primary);">Emergency Repairs</h3>
                     <p class="card-text" style="color: var(--text-secondary);">24/7 emergency repair services for burst
                         pipes, major leaks, and urgent issues.</p>
                     <button class="btn btn-outline"
-                        style="border-color: #0ea5e9; color: #0ea5e9; width: 100%; margin-top: 1rem;">Access
-                        Module</button>
+                        style="border-color: #0ea5e9; color: #0ea5e9; width: 100%; margin-top: 1rem; justify-content: center;">Learn More</button>
                 </div>
                 <div class="card">
                     <div
-                        style="height: 180px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-tools" style="font-size: 3rem; color: #0ea5e9;"></i>
+                        style="height: 200px; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; position: relative;">
+                        <img src="assets/images/Installation Services Scene.png" alt="Installation"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,165,233,0.4), transparent);"></div>
                     </div>
                     <h3 class="card-title" style="color: var(--h2-text-primary);">Installation</h3>
                     <p class="card-text" style="color: var(--text-secondary);">Professional installation of fixtures,
                         water heaters, sinks, and complete systems.</p>
                     <button class="btn btn-outline"
-                        style="border-color: #0ea5e9; color: #0ea5e9; width: 100%; margin-top: 1rem;">Access
-                        Module</button>
+                        style="border-color: #0ea5e9; color: #0ea5e9; width: 100%; margin-top: 1rem; justify-content: center;">Learn More</button>
                 </div>
                 <div class="card">
                     <div
-                        style="height: 180px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-clipboard-check" style="font-size: 3rem; color: #f472b6;"></i>
+                        style="height: 200px; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; position: relative;">
+                        <img src="assets/images/Maintenance Services Scene.jpg" alt="Maintenance"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(244,114,182,0.4), transparent);"></div>
                     </div>
                     <h3 class="card-title" style="color: var(--h2-text-primary);">Maintenance</h3>
                     <p class="card-text" style="color: var(--text-secondary);">Regular maintenance programs to prevent
                         issues and extend system life.</p>
                     <button class="btn btn-outline"
-                        style="border-color: #0ea5e9; color: #0ea5e9; width: 100%; margin-top: 1rem;">Access
-                        Module</button>
+                        style="border-color: #0ea5e9; color: #0ea5e9; width: 100%; margin-top: 1rem; justify-content: center;">Learn More</button>
                 </div>
             </div>
         </div>
@@ -681,39 +705,37 @@
             </div>
             <div class="grid grid-3">
                 <div class="card"
-                    style="background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; border: none;">
+                    style="background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; border: none; display: flex; flex-direction: column;">
                     <h3 style="color: white; margin-bottom: 1rem;">Multi-Unit Management</h3>
-                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem;">Control hundreds of units from a
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; flex-grow: 1; line-height: 1.6;">Control hundreds of units from a
                         single dashboard. Perfect for property managers.</p>
-                    <button class="btn" style="background: white; color: #2563eb; width: 100%;">Learn More</button>
+                    <button class="btn" style="background: white; color: #2563eb; width: 100%; justify-content: center;">Learn More</button>
                 </div>
                 <div class="card"
-                    style="background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; border: none;">
+                    style="background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; border: none; display: flex; flex-direction: column;">
                     <h3 style="color: white; margin-bottom: 1rem;">Industrial Grading</h3>
-                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem;">Sensors capable of handling
-                        high-pressure
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; flex-grow: 1; line-height: 1.6;">Sensors capable of handling high-pressure
                         commercial lines and chemical processing.</p>
-                    <button class="btn" style="background: white; color: #2563eb; width: 100%;">Learn More</button>
+                    <button class="btn" style="background: white; color: #2563eb; width: 100%; justify-content: center;">Learn More</button>
                 </div>
                 <div class="card"
-                    style="background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; border: none;">
+                    style="background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; border: none; display: flex; flex-direction: column;">
                     <h3 style="color: white; margin-bottom: 1rem;">API Integration</h3>
-                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem;">Full REST API access to integrate
-                        plumbing data into
-                        your existing Building Management Systems.</p>
-                    <button class="btn" style="background: white; color: #2563eb; width: 100%;">Learn More</button>
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; flex-grow: 1; line-height: 1.6;">Full REST API access to integrate
+                        plumbing data into your existing Building Management Systems.</p>
+                    <button class="btn" style="background: white; color: #2563eb; width: 100%; justify-content: center;">Learn More</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="padding: 0;">
-        <div class="cta-banner"
-            style="background: linear-gradient(90deg, #0f172a, #1e293b); border-top: 1px solid #334155; border-bottom: 1px solid #334155; border-left: none; border-right: none; margin: 0; border-radius: 0; width: 100%; max-width: 100%;">
+    <section style="padding: 0;">
+        <div
+            style="background: linear-gradient(90deg, #0f172a, #1e293b); border-top: 1px solid #334155; border-bottom: 1px solid #334155; width: 100%; padding: 5rem 2rem;">
             <div class="container" style="text-align: center;">
-                <h2 style="color: white; margin-bottom: 1rem;">Ready to Upgrade?</h2>
-                <p style="color: #94a3b8; margin-bottom: 2rem;">Join the future of plumbing infrastructure today.</p>
-                <button class="btn" style="background: #0ea5e9; color: black; font-weight: bold;">INITIATE
+                <h2 style="color: white; margin-bottom: 1rem; font-size: clamp(2rem, 4vw, 3rem);">Ready to Upgrade?</h2>
+                <p style="color: #94a3b8; margin-bottom: 2rem; font-size: 1.125rem;">Join the future of plumbing infrastructure today.</p>
+                <button class="btn" style="background: #0ea5e9; color: #000; font-weight: 700; padding: 0.9rem 2.5rem; border-radius: 0.5rem;">INITIATE
                     SERVICE</button>
             </div>
         </div>

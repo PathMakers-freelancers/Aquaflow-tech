@@ -36,7 +36,6 @@
         /* Sidebar - Desktop Fixed (Hover Expand) */
         .dashboard-sidebar {
             width: 80px;
-            /* Collapsed width */
             position: fixed;
             top: 0;
             bottom: 0;
@@ -45,24 +44,24 @@
             background: var(--bg-primary);
             border-right: 1px solid var(--border-color);
             z-index: 2000;
-            /* Layout Structure */
             display: flex;
             flex-direction: column;
             padding: 0;
-            /* Handled by children */
             overflow: hidden;
-            /* Prevent body scroll */
             transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
             box-shadow: var(--shadow-sm);
         }
 
         .sidebar-header {
             flex-shrink: 0;
-            padding: 1rem 1.5rem;
+            padding: 0 !important;
+            height: 80px;
             width: 100%;
-            box-sizing: border-box;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
             background: var(--bg-primary);
-            /* Ensure opacity issues don't show background below */
         }
 
         .sidebar-nav {
@@ -87,22 +86,39 @@
             background: transparent;
         }
 
-        /* Expand on Hover */
         .dashboard-sidebar:hover {
             width: 280px;
             box-shadow: var(--shadow-lg);
         }
 
-        /* Show links on hover */
-        .dashboard-sidebar:hover .link-text,
-        .dashboard-sidebar:hover .header-text {
-            opacity: 1 !important;
-            transition-delay: 0s;
-            /* Instant */
+        .dashboard-sidebar:hover .sidebar-header {
+            justify-content: flex-start;
+            padding: 0 1.5rem !important;
         }
 
-        .dashboard-sidebar:hover .sidebar-header h3 {
-            color: var(--text-primary);
+        /* Show links on hover */
+        .dashboard-sidebar:hover .link-text,
+        .dashboard-sidebar:hover .header-text,
+        .dashboard-sidebar:hover .brand-text {
+            opacity: 1 !important;
+            display: inline-block;
+        }
+
+        .sidebar-link {
+            justify-content: center;
+            padding: 0.75rem 0 !important;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-sidebar:hover .sidebar-link {
+            justify-content: flex-start;
+            padding: 0.75rem 1.25rem !important;
+        }
+
+        .link-text, .brand-text {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         /* Main Content - adjusted for fixed sidebar */
